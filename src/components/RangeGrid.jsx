@@ -56,15 +56,12 @@ const RangeGrid = ({
           </select>
         )}
 
-        {/* Prix Min */}
-        <div className="relative max-lg:mb-3">
-          <div className="absolute left-4 top-1/2 z-10 -translate-y-1/2 transform text-gray-500">
-            <SlMagnifier color="black" />
-          </div>
-
+        {/* Prix Min: no need to use absolute positioning: i just create a parent that contains both the icon and input, then adjust the layout */}
+        <div className="mr-10 flex items-center rounded-full border border-gray-400 px-4 transition duration-150 ease-in-out focus-within:ring-1 focus-within:ring-blue-500 hover:shadow-md max-lg:mb-3 max-lg:mr-0">
+          <SlMagnifier color="black" />
           <input
             type="text"
-            className="relative mr-10 rounded-full border border-gray-400 py-3 pl-12 transition duration-150 ease-in-out hover:shadow-md focus:outline-none focus:ring-1 focus:ring-blue-500 max-lg:mr-0 max-lg:pl-10"
+            className="min-w-0 flex-1 bg-transparent py-3 pl-3 outline-none" //min-w-0 allow the input to shrink when necessary / flex-1: tells the inputs to take the remaining space
             placeholder="Prix minimum"
             value={prixMin}
             onChange={handlePrixMin}
@@ -72,14 +69,11 @@ const RangeGrid = ({
         </div>
 
         {/* Prix Max */}
-        <div className="relative">
-          <div className="absolute left-4 top-1/2 z-10 -translate-y-1/2 transform text-gray-500">
-            <SlMagnifier color="black" />
-          </div>
-
+        <div className="flex items-center rounded-full border border-gray-400 px-4 transition duration-150 ease-in-out focus-within:ring-1 focus-within:ring-blue-500 hover:shadow-md">
+          <SlMagnifier color="black" />
           <input
             type="text"
-            className="relative rounded-full border border-gray-400 py-3 pl-12 transition duration-150 ease-in-out hover:shadow-md focus:outline-none focus:ring-1 focus:ring-blue-500 max-lg:pl-10"
+            className="min-w-0 flex-1 bg-transparent py-3 pl-3 outline-none"
             placeholder="Prix Maximum"
             value={prixMax}
             onChange={handlePrixMax}
